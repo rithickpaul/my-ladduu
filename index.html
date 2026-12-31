@@ -55,12 +55,15 @@ button:disabled{opacity:.65;cursor:default;transform:none}
 .hero-orbit span{font-size:48px;filter:drop-shadow(0 0 14px #ff73bb);animation:heartbeat 1.6s ease-in-out infinite}
 @keyframes heartbeat{50%{transform:scale(1.16)}}
 @keyframes orbitGlow{50%{box-shadow:0 0 55px #e96ab577,inset 0 0 35px #e96ab544}}
-.heart-game{max-width:470px;margin:24px auto;padding:24px 18px;border:1px solid #e99bc966;border-radius:24px;background:linear-gradient(145deg,#421846dd,#170c2be8);box-shadow:0 0 35px #d65a9d33}
-.heart-meter{display:flex;justify-content:center;gap:10px;margin:20px 0}
-.heart-slot{font-size:27px;opacity:.25;filter:grayscale(1);transition:.25s}
-.heart-slot.filled{opacity:1;filter:none;text-shadow:0 0 16px #ff8fc7;transform:scale(1.12)}
-#bonusNote{display:none;color:#ffe0f0;line-height:1.9;margin-top:18px;padding:15px;border-radius:16px;background:#ffffff12;animation:appear .6s}
-#bonusNote.show{display:block}
+.unlock-card{max-width:470px;margin:24px auto;padding:28px 20px;border:1px solid #e99bc966;border-radius:26px;background:linear-gradient(145deg,#421846dd,#170c2be8);box-shadow:0 0 40px #d65a9d44}
+.unlock-heart{width:150px;height:150px;margin:10px auto 22px;display:grid;place-items:center;position:relative;cursor:pointer}
+.unlock-heart:before{content:"";position:absolute;inset:10px;border:1px solid #ffb6dc66;border-radius:50%;box-shadow:0 0 28px #ff75bd55,inset 0 0 25px #ff75bd22;animation:orbitGlow 2.5s ease-in-out infinite}
+.unlock-heart span{font-size:88px;display:block;filter:drop-shadow(0 0 18px #ff5fae);animation:heartbeat 1.5s ease-in-out infinite;transition:transform .6s,opacity .6s}
+.unlock-heart.open span{transform:scale(1.55) rotate(-8deg);opacity:.35}
+.unlock-heart.open:after{content:"✨";position:absolute;font-size:48px;animation:appear .7s}
+#heartReveal{display:none;color:#ffe0f0;line-height:2;margin:22px auto 5px;padding:20px 16px;border-radius:18px;background:#ffffff12;border:1px solid #ffb6dc55;animation:appear .8s}
+#heartReveal.show{display:block}
+.unlock-caption{color:#f4c8e3;font-size:14px;line-height:1.8}
 .sparkle-line{color:#f9b9dd;letter-spacing:10px;margin:18px 0;font-size:17px}
 .nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:15px 15px max(18px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#100719eF 35%);display:flex;align-items:center;justify-content:center;gap:14px}
 .nav button{min-width:112px;margin:0}
@@ -70,7 +73,7 @@ button:disabled{opacity:.65;cursor:default;transform:none}
 #stepLabel{font:11px Arial,sans-serif;letter-spacing:2px;color:#e8b9d8;min-width:76px}
 #finalTitle{margin-top:22px}
 footer{color:#d7a6d1;line-height:1.9;margin-top:22px;font-size:14px}
-@media(max-width:420px){.scene{padding:28px 16px 105px}.counter{gap:5px}.counter div{padding:12px 2px}.counter span{font-size:9px}.letter{padding:20px;font-size:15px}.heart-game{padding:19px 12px}.heart-slot{font-size:24px}.nav{gap:7px}.nav button{min-width:96px;padding:12px 15px}}
+@media(max-width:420px){.scene{padding:28px 16px 105px}.counter{gap:5px}.counter div{padding:12px 2px}.counter span{font-size:9px}.letter{padding:20px;font-size:15px}.nav{gap:7px}.nav button{min-width:96px;padding:12px 15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -150,20 +153,23 @@ footer{color:#d7a6d1;line-height:1.9;margin-top:22px;font-size:14px}
     </div>
   </section>
 
-  <section class="scene" data-title="A LITTLE LOVE GAME">
+  <section class="scene" data-title="UNLOCK MY HEART">
     <div class="scene-inner">
-      <p class="eyebrow">A TINY CHALLENGE FOR YOU</p>
-      <h2>Collect 5 Little Hearts 💗</h2>
-      <p class="subtitle">I hid five hearts here. Tap the button and collect them all to unlock a secret note.</p>
-      <div class="heart-game">
-        <div class="heart-meter" aria-label="Heart collection progress">
-          <span class="heart-slot" id="heart1">♥</span><span class="heart-slot" id="heart2">♥</span><span class="heart-slot" id="heart3">♥</span><span class="heart-slot" id="heart4">♥</span><span class="heart-slot" id="heart5">♥</span>
+      <p class="eyebrow">A LITTLE SECRET FROM MY HEART</p>
+      <h2>Unlock My Heart 💗</h2>
+      <p class="subtitle">There is one little secret hidden inside this heart...</p>
+      <div class="unlock-card">
+        <div class="unlock-heart" id="unlockHeart" aria-hidden="true"><span>❤️</span></div>
+        <p class="unlock-caption" id="unlockHint">Tap the heart when you're ready, my Ladduu.</p>
+        <button class="primary" id="unlockButton" onclick="unlockHeart()">Unlock my surprise ❤️</button>
+        <div id="heartReveal">
+          <strong>My sweetest secret… 🥹</strong><br><br>
+          Among billions of hearts in this universe, mine will always find its way to you.<br><br>
+          I hope 2027 gives you a million reasons to smile. And whenever you need a little reminder, remember this: you are loved, you are precious, and you will always have a special place in my heart.<br><br>
+          <strong>All my love, always. ♾️❤️</strong>
         </div>
-        <p id="heartCount" class="subtitle">0 of 5 hearts collected</p>
-        <button class="primary" id="collectButton" onclick="collectHeart()">Catch a heart! 💘</button>
-        <div id="bonusNote">You found them all! 🥹❤️<br><strong>Here's your secret:</strong><br>If I could wrap one thing around you for 2027, it would be all the happiness you deserve. Love you, my Ladduu! ♾️</div>
       </div>
-      <p class="sparkle-line">✧ ✧ ✧</p>
+      <p class="sparkle-line">✧ · ♥ · ✧</p>
     </div>
   </section>
 
@@ -332,33 +338,21 @@ function drawWish(){
   document.getElementById("wishMessage").textContent=wishes[index];
 }
 
-// Little heart-collecting game
-let collectedHearts=0;
+// Unlock My Heart surprise
+function unlockHeart(){
+  const heart=document.getElementById("unlockHeart");
+  const reveal=document.getElementById("heartReveal");
+  const button=document.getElementById("unlockButton");
+  if(reveal.classList.contains("show"))return;
 
-function collectHeart(){
-  if(collectedHearts>=5)return;
+  heart.classList.add("open");
+  reveal.classList.add("show");
+  document.getElementById("unlockHint").textContent="A little piece of my heart, opened just for you. ❤️";
+  button.textContent="My heart is yours ❤️";
+  button.disabled=true;
 
-  collectedHearts++;
-  document.getElementById(`heart${collectedHearts}`).classList.add("filled");
-  document.getElementById("heartCount").textContent=`${collectedHearts} of 5 hearts collected`;
-
-  const button=document.getElementById("collectButton");
-
-  if(collectedHearts===5){
-    button.textContent="You found every heart! ❤️";
-    button.disabled=true;
-    document.getElementById("bonusNote").classList.add("show");
-
-    for(let i=0;i<12;i++){
-      setTimeout(petal,i*90);
-    }
-  }else{
-    button.textContent=[
-      "One more little heart! 💗",
-      "Keep going, Ladduu! ✨",
-      "You're almost there! 🌷",
-      "Just one more! 🥹"
-    ][collectedHearts-1];
+  for(let i=0;i<18;i++){
+    setTimeout(petal,i*90);
   }
 }
 
