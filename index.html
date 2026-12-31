@@ -4,1124 +4,451 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14091f">
 <title>My Ladduu ❤️</title>
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-
-html{scroll-behavior:smooth}
-
-body{
-  min-height:100vh;
-  overflow-x:hidden;
-  background:radial-gradient(ellipse at bottom,#351442 0%,#14091f 55%,#05020c 100%);
-  color:white;
-  font-family:Georgia,serif;
-  text-align:center;
-}
-
-#stars{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:0;
-}
-
-.star{
-  position:absolute;
-  width:2px;
-  height:2px;
-  border-radius:50%;
-  background:#fff;
-  box-shadow:0 0 10px #ffd6f0;
-  animation:twinkle 2s infinite alternate;
-}
-
-@keyframes twinkle{
-  to{opacity:.2;transform:scale(1.8)}
-}
-
-main{
-  position:relative;
-  z-index:1;
-  padding:70px 20px 30px;
-}
-
-.eyebrow{
-  color:#e8a8d1;
-  letter-spacing:5px;
-  font:12px Arial;
-  margin-bottom:24px;
-}
-
-h1{
-  font-size:clamp(42px,10vw,78px);
-  color:#ffd2e8;
-  text-shadow:0 0 25px #e96ab5,0 0 60px #a94bcb;
-  margin-bottom:18px;
-}
-
-.subtitle{
-  color:#eacde9;
-  font-size:17px;
-  line-height:1.9;
-}
-
-button{
-  border:1px solid #f5b5db;
-  background:#ffffff12;
-  color:#fff;
-  padding:14px 23px;
-  border-radius:30px;
-  font-size:15px;
-  cursor:pointer;
-  margin:12px 6px;
-  transition:.3s;
-}
-
-button:hover{
-  background:#d65a9d;
-  transform:scale(1.06);
-}
-
-.section{
-  max-width:680px;
-  margin:95px auto 0;
-  padding:20px;
-}
-
-.section h2{
-  color:#ffbadc;
-  font-size:clamp(25px,5vw,34px);
-  margin-bottom:20px;
-}
-
-.message{
-  font-size:18px;
-  line-height:2;
-  color:#f2d9eb;
-}
-
-.heart{
-  color:#ff8fbe;
-  font-size:26px;
-  margin-top:20px;
-}
-
-footer{
-  padding:90px 15px 40px;
-  color:#d7a6d1;
-  line-height:2;
-}
-
-/* ENVELOPE */
-
-.envelope{
-  width:220px;
-  height:145px;
-  margin:35px auto;
-  background:#e9a1c5;
-  position:relative;
-  border-radius:5px;
-  cursor:pointer;
-  box-shadow:0 0 35px #e45ba4;
-  display:grid;
-  place-items:center;
-  color:#672044;
-  font-size:40px;
-  transition:.5s;
-}
-
-.envelope:before{
-  content:"";
-  position:absolute;
-  top:0;
-  left:0;
-  border-left:110px solid transparent;
-  border-right:110px solid transparent;
-  border-top:80px solid #f8c2df;
-  transform-origin:top;
-  transition:transform .7s;
-  z-index:2;
-}
-
-.envelope.open:before{
-  transform:rotateX(180deg);
-}
-
-.letter{
-  display:none;
-  background:#fff0f6;
-  color:#5b2547;
-  padding:28px;
-  border-radius:15px;
-  line-height:2;
-  text-align:left;
-  box-shadow:0 0 35px #e77cb5;
-  animation:appear 1s;
-}
-
+:root{--pink:#ffd2e8;--soft:#f2d9eb;--glow:#e96ab5}
+body{min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at bottom,#351442 0%,#14091f 55%,#05020c 100%);color:white;font-family:Georgia,serif;text-align:center}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 10px #ffd6f0;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.2;transform:scale(1.8)}}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+#app{position:relative;z-index:1;height:100vh;height:100svh;width:100%;overflow:hidden}
+.scene{position:absolute;inset:0;display:none;align-items:center;justify-content:center;overflow-y:auto;padding:35px 20px 115px;opacity:0;transform:translateX(35px);transition:opacity .45s ease,transform .45s ease}
+.scene.active{display:flex;opacity:1;transform:translateX(0)}
+.scene-inner{width:min(680px,100%);margin:auto}
+.eyebrow{color:#e8a8d1;letter-spacing:4px;font:11px Arial,sans-serif;margin-bottom:20px}
+h1{font-size:clamp(42px,10vw,78px);color:var(--pink);text-shadow:0 0 25px #e96ab5,0 0 60px #a94bcb;margin-bottom:18px}
+h2{color:#ffbadc;font-size:clamp(25px,5vw,34px);margin-bottom:18px}
+h3{color:#ffd0e5;font-size:clamp(20px,5vw,25px);line-height:1.7}
+.subtitle{color:#eacde9;font-size:17px;line-height:1.9}
+.message{font-size:18px;line-height:2;color:var(--soft)}
+button{border:1px solid #f5b5db;background:#ffffff12;color:#fff;padding:13px 22px;border-radius:30px;font-size:15px;cursor:pointer;margin:9px 5px;transition:.25s}
+button:hover{background:#d65a9d;transform:scale(1.05)}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+button:disabled{opacity:.65;cursor:default;transform:none}
+.primary{background:linear-gradient(120deg,#bd4c91,#7945a6);box-shadow:0 0 25px #d65a9d55}
+.letter{background:#fff0f6;color:#5b2547;padding:25px;border-radius:15px;line-height:1.9;text-align:left;box-shadow:0 0 35px #e77cb5;display:none;animation:appear .7s}
 .letter.show{display:block}
-
-@keyframes appear{
-  from{opacity:0;transform:translateY(20px)}
-  to{opacity:1;transform:none}
-}
-
-/* JOURNEY COUNTER */
-
-.journey-card{
-  max-width:520px;
-  margin:30px auto;
-  padding:30px 18px;
-  border:1px solid #d987c7;
-  border-radius:22px;
-  background:linear-gradient(145deg,#3a1748,#160b27);
-  box-shadow:0 0 35px #9d3b9d55;
-}
-
-.counter{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:9px;
-  margin-top:25px;
-}
-
-.counter div{
-  padding:16px 4px;
-  border-radius:12px;
-  background:#ffffff12;
-}
-
-.counter strong{
-  display:block;
-  font-size:clamp(21px,5vw,34px);
-  color:#ffc4e2;
-}
-
-.counter span{
-  font:10px Arial;
-  color:#eac5df;
-  letter-spacing:1px;
-}
-
-.journey-date{
-  color:#f5c4e2;
-  margin-top:18px;
-  font-size:14px;
-}
-
-/* INTERACTIVE GALAXY */
-
-.constellation{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:20px;
-  margin:35px auto;
-  max-width:480px;
-}
-
-.galaxy-star{
-  width:65px;
-  height:65px;
-  border-radius:50%;
-  border:1px solid #f8c5e7;
-  background:#ffffff12;
-  color:#ffe0f2;
-  font-size:27px;
-  cursor:pointer;
-  box-shadow:0 0 18px #d878c7;
-  animation:twinkle 2s infinite alternate;
-}
-
-.galaxy-star:hover{transform:scale(1.2)}
-
-#starMessage{
-  min-height:65px;
-  color:#ffd2e8;
-  font-size:18px;
-  line-height:1.7;
-  margin:20px auto;
-}
-
-/* WISH JAR */
-
-.wish-jar{
-  font-size:90px;
-  cursor:pointer;
-  display:inline-block;
-  transition:.4s;
-  filter:drop-shadow(0 0 18px #ff9acb);
-}
-
-.wish-jar:hover{
-  transform:scale(1.15) rotate(-8deg);
-}
-
-#wishMessage{
-  max-width:480px;
-  margin:20px auto;
-  min-height:75px;
-  color:#ffd3e8;
-  font-size:19px;
-  line-height:1.8;
-}
-
-/* SECRET QUESTION */
-
-.secret-card{
-  max-width:520px;
-  margin:25px auto;
-  padding:30px 20px;
-  border:1px solid #e99bc9;
-  border-radius:22px;
-  background:linear-gradient(145deg,#461a4b,#180d2b);
-  box-shadow:0 0 30px #d65a9d44;
-}
-
-.secret-card h3{
-  color:#ffd0e5;
-  font-size:23px;
-  line-height:1.7;
-}
-
-#secretResponse{
-  color:#ffc5e0;
-  min-height:65px;
-  line-height:1.8;
-  margin-top:15px;
-}
-
-/* FIREWORKS */
-
-#fireworks{
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
-  pointer-events:none;
-  z-index:10;
-}
-
-/* FLOATING PETALS */
-
-.petal{
-  position:fixed;
-  top:-30px;
-  z-index:2;
-  pointer-events:none;
-  animation:fall linear forwards;
-}
-
-@keyframes fall{
-  to{
-    transform:translateY(110vh) rotate(600deg);
-    opacity:0;
-  }
-}
-
-/* MUSIC */
-
-.music-note{
-  color:#f5b8da;
-  font-size:13px;
-  margin-top:10px;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:420px){
-  main{padding-top:55px}
-  .counter{gap:5px}
-  .counter div{padding:12px 2px}
-  .counter span{font-size:9px}
-  .section{padding:12px}
-}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.envelope{width:190px;height:125px;margin:28px auto;background:#e9a1c5;position:relative;border-radius:5px;cursor:pointer;box-shadow:0 0 35px #e45ba4;display:grid;place-items:center;color:#672044;font-size:40px}
+.envelope:before{content:"";position:absolute;top:0;left:0;border-left:95px solid transparent;border-right:95px solid transparent;border-top:68px solid #f8c2df;transform-origin:top;transition:transform .7s;z-index:2}
+.envelope.open:before{transform:rotateX(180deg)}
+.journey-card,.secret-card{max-width:520px;margin:22px auto;padding:25px 18px;border:1px solid #d987c7;border-radius:22px;background:linear-gradient(145deg,#3a1748,#160b27);box-shadow:0 0 35px #9d3b9d55}
+.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.counter div{padding:15px 3px;border-radius:12px;background:#ffffff12}
+.counter strong{display:block;font-size:clamp(21px,5vw,34px);color:#ffc4e2}
+.counter span{font:10px Arial;color:#eac5df;letter-spacing:1px}
+.journey-date{color:#f5c4e2;margin-top:16px;font-size:14px}
+.constellation{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;margin:28px auto;max-width:480px}
+.galaxy-star{width:60px;height:60px;border-radius:50%;border:1px solid #f8c5e7;background:#ffffff12;color:#ffe0f2;font-size:26px;box-shadow:0 0 18px #d878c7;animation:twinkle 2s infinite alternate}
+#starMessage,#wishMessage,#secretResponse{min-height:65px;color:#ffd2e8;font-size:18px;line-height:1.8;margin:16px auto}
+.wish-jar{font-size:85px;cursor:pointer;display:inline-block;transition:.3s;filter:drop-shadow(0 0 18px #ff9acb)}
+.wish-jar:hover{transform:scale(1.12) rotate(-8deg)}
+.petal{position:fixed;top:-30px;z-index:2;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:0}}
+.heart{color:#ff8fbe;font-size:26px;margin-top:18px}
+.hero-orbit{width:112px;height:112px;border:1px solid #f6b7dc66;border-radius:50%;margin:24px auto;display:grid;place-items:center;position:relative;box-shadow:0 0 35px #e96ab544,inset 0 0 25px #e96ab522;animation:orbitGlow 3s ease-in-out infinite}
+.hero-orbit:before,.hero-orbit:after{content:"✦";position:absolute;color:#ffe1f1;text-shadow:0 0 12px #ff8acb;animation:twinkle 1.5s infinite alternate}
+.hero-orbit:before{top:4px;right:12px}.hero-orbit:after{bottom:8px;left:8px}
+.hero-orbit span{font-size:48px;filter:drop-shadow(0 0 14px #ff73bb);animation:heartbeat 1.6s ease-in-out infinite}
+@keyframes heartbeat{50%{transform:scale(1.16)}}
+@keyframes orbitGlow{50%{box-shadow:0 0 55px #e96ab577,inset 0 0 35px #e96ab544}}
+.heart-game{max-width:470px;margin:24px auto;padding:24px 18px;border:1px solid #e99bc966;border-radius:24px;background:linear-gradient(145deg,#421846dd,#170c2be8);box-shadow:0 0 35px #d65a9d33}
+.heart-meter{display:flex;justify-content:center;gap:10px;margin:20px 0}
+.heart-slot{font-size:27px;opacity:.25;filter:grayscale(1);transition:.25s}
+.heart-slot.filled{opacity:1;filter:none;text-shadow:0 0 16px #ff8fc7;transform:scale(1.12)}
+#bonusNote{display:none;color:#ffe0f0;line-height:1.9;margin-top:18px;padding:15px;border-radius:16px;background:#ffffff12;animation:appear .6s}
+#bonusNote.show{display:block}
+.sparkle-line{color:#f9b9dd;letter-spacing:10px;margin:18px 0;font-size:17px}
+.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:15px 15px max(18px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#100719eF 35%);display:flex;align-items:center;justify-content:center;gap:14px}
+.nav button{min-width:112px;margin:0}
+#backButton{background:#ffffff0d}
+.progress-wrap{position:fixed;z-index:6;top:0;left:0;right:0;height:3px;background:#ffffff18}
+#progress{height:100%;width:12.5%;background:linear-gradient(90deg,#f58fc5,#c99bff);transition:width .35s}
+#stepLabel{font:11px Arial,sans-serif;letter-spacing:2px;color:#e8b9d8;min-width:76px}
+#finalTitle{margin-top:22px}
+footer{color:#d7a6d1;line-height:1.9;margin-top:22px;font-size:14px}
+@media(max-width:420px){.scene{padding:28px 16px 105px}.counter{gap:5px}.counter div{padding:12px 2px}.counter span{font-size:9px}.letter{padding:20px;font-size:15px}.heart-game{padding:19px 12px}.heart-slot{font-size:24px}.nav{gap:7px}.nav button{min-width:96px;padding:12px 15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
-
 <body>
+<div id="stars"></div><canvas id="fireworks"></canvas>
+<div id="app">
+  <div class="progress-wrap"><div id="progress"></div></div>
 
-<div id="stars"></div>
-<canvas id="fireworks"></canvas>
-
-<main>
-
-  <!-- WELCOME -->
-
-  <p class="eyebrow">A LITTLE UNIVERSE MADE FOR YOU</p>
-
-  <h1>My Ladduu ❤️</h1>
-
-  <p class="subtitle">
-    Some people make life beautiful.<br>
-    You make my entire universe beautiful. ✨
-  </p>
-
-  <button onclick="scrollToSection('letterSection')">
-    Enter our little universe ✨
-  </button>
-
-  <!-- LOVE LETTER -->
-
-  <section class="section" id="letterSection">
-
-    <h2>A Secret Just For You 💌</h2>
-
-    <p class="subtitle">
-      There's something waiting inside this envelope...
-    </p>
-
-    <div class="envelope" id="envelope" onclick="openLetter()">
-      💌
-    </div>
-
-    <div class="letter" id="letter">
-
-      <h2>To My Ladduu ❤️</h2>
-
-      <p>
-        Happy New Year, my favourite person! 🥹
-
-        <br><br>
-
-        I don't need a perfect year.
-        I just want more moments, more laughter,
-        more silly conversations and more memories with you.
-
-        <br><br>
-
-        Thank you for being a beautiful part of my world.
-        You make ordinary days feel special.
-
-        <br><br>
-
-        Whatever 2027 brings, I hope we keep choosing happiness,
-        growing together and making beautiful memories.
-
-        <br><br>
-
-        You are my favourite notification,
-        my favourite thought, and my favourite person.
-
-        <br><br>
-
-        Forever sending you hugs and kisses! ❤️
-
-        <br><br>
-
-        <strong>
-          With all my love,<br>
-          Your Rithick ❤️
-        </strong>
-      </p>
-
+  <section class="scene active" data-title="WELCOME">
+    <div class="scene-inner">
+      <p class="eyebrow">A LITTLE UNIVERSE MADE FOR YOU</p>
+      <h1>My Ladduu ❤️</h1>
+      <p class="subtitle">Some people make life beautiful.<br>You make my entire universe beautiful. ✨</p>
+      <div class="hero-orbit"><span>❤️</span></div>
+      <p class="sparkle-line">✧ · ✦ · ✧</p>
+      <p class="subtitle" style="font-size:14px;margin-top:12px">A little journey made with lots of love.</p>
     </div>
   </section>
 
-  <!-- OUR JOURNEY -->
-
-  <section class="section">
-
-    <h2>Our Journey Together ❤️</h2>
-
-    <p class="subtitle">
-      It all started on December 8, 2026, at 1:27 PM.
-    </p>
-
-    <div class="journey-card">
-
-      <p style="color:#f5c4e2">
-        Since our little beginning...
-      </p>
-
-      <div class="counter">
-
-        <div>
-          <strong id="days">0</strong>
-          <span>DAYS</span>
-        </div>
-
-        <div>
-          <strong id="hours">0</strong>
-          <span>HOURS</span>
-        </div>
-
-        <div>
-          <strong id="minutes">0</strong>
-          <span>MINUTES</span>
-        </div>
-
-        <div>
-          <strong id="seconds">0</strong>
-          <span>SECONDS</span>
-        </div>
-
+  <section class="scene" data-title="A SECRET FOR YOU">
+    <div class="scene-inner">
+      <h2>A Secret Just For You 💌</h2>
+      <p class="subtitle">There's something waiting inside this envelope...</p>
+      <div class="envelope" id="envelope" onclick="openLetter()" role="button" aria-label="Open the love letter" tabindex="0">💌</div>
+      <div class="letter" id="letter">
+        <h2 style="color:#9a4778">To My Ladduu ❤️</h2>
+        <p>Happy New Year, my favourite person! 🥹<br><br>
+        I don't need a perfect year. I just want more moments, more laughter, more silly conversations and more memories with you.<br><br>
+        Thank you for being a beautiful part of my world. You make ordinary days feel special.<br><br>
+        Whatever 2027 brings, I hope we keep choosing happiness, growing together and making beautiful memories.<br><br>
+        You are my favourite notification, my favourite thought, and my favourite person.<br><br>
+        Forever sending you hugs and kisses! ❤️<br><br>
+        <strong>With all my love,<br>Your Rithick ❤️</strong></p>
       </div>
-
-      <p class="journey-date">
-        08 December 2026 · 1:27 PM
-      </p>
-
-      <p style="margin-top:20px;color:#ffc6e4">
-        Every second is another page in our story. ♡
-      </p>
-
+      <p class="subtitle" id="letterHint" style="font-size:13px;margin-top:12px">Tap the envelope to open your letter.</p>
     </div>
-
   </section>
 
-  <!-- GALAXY -->
-
-  <section class="section">
-
-    <h2>Our Little Galaxy 🌌</h2>
-
-    <p class="subtitle">
-      Ladduu, tap each star to discover a little message.
-    </p>
-
-    <div class="constellation">
-
-      <button class="galaxy-star" onclick="showStar(0)">✦</button>
-      <button class="galaxy-star" onclick="showStar(1)">✧</button>
-      <button class="galaxy-star" onclick="showStar(2)">★</button>
-      <button class="galaxy-star" onclick="showStar(3)">✦</button>
-      <button class="galaxy-star" onclick="showStar(4)">✧</button>
-      <button class="galaxy-star" onclick="showStar(5)">★</button>
-
+  <section class="scene" data-title="OUR JOURNEY">
+    <div class="scene-inner">
+      <h2>Our Journey Together ❤️</h2>
+      <p class="subtitle">It all started on December 8, 2026, at 1:27 PM.</p>
+      <div class="journey-card">
+        <p style="color:#f5c4e2">Since our little beginning...</p>
+        <div class="counter">
+          <div><strong id="days">0</strong><span>DAYS</span></div>
+          <div><strong id="hours">0</strong><span>HOURS</span></div>
+          <div><strong id="minutes">0</strong><span>MINUTES</span></div>
+          <div><strong id="seconds">0</strong><span>SECONDS</span></div>
+        </div>
+        <p class="journey-date">08 December 2026 · 1:27 PM</p>
+        <p style="margin-top:18px;color:#ffc6e4">Every second is another page in our story. ♡</p>
+      </div>
     </div>
-
-    <p id="starMessage">
-      Choose a star, my Ladduu. ❤️
-    </p>
-
   </section>
 
-  <!-- WISH JAR -->
-
-  <section class="section">
-
-    <h2>A Jar Full of Wishes 🎁</h2>
-
-    <p class="subtitle">
-      A little happiness, one wish at a time.
-    </p>
-
-    <div class="wish-jar" onclick="drawWish()">
-      🫙
+  <section class="scene" data-title="OUR GALAXY">
+    <div class="scene-inner">
+      <h2>Our Little Galaxy 🌌</h2>
+      <p class="subtitle">Ladduu, tap each star to discover a little message.</p>
+      <div class="constellation">
+        <button class="galaxy-star" onclick="showStar(0)">✦</button><button class="galaxy-star" onclick="showStar(1)">✧</button><button class="galaxy-star" onclick="showStar(2)">★</button>
+        <button class="galaxy-star" onclick="showStar(3)">✦</button><button class="galaxy-star" onclick="showStar(4)">✧</button><button class="galaxy-star" onclick="showStar(5)">★</button>
+      </div>
+      <p id="starMessage">Choose a star, my Ladduu. ❤️</p>
     </div>
-
-    <p class="subtitle">
-      Tap the jar, my Ladduu!
-    </p>
-
-    <p id="wishMessage">
-      Your first little surprise is waiting... 💗
-    </p>
-
-    <button onclick="drawWish()">
-      Give me a wish ✨
-    </button>
-
   </section>
 
-  <!-- SECRET QUESTION -->
-
-  <section class="section">
-
-    <h2>One Important Question 💗</h2>
-
-    <div class="secret-card">
-
-      <h3>
-        Will you stay in my universe forever, Ladduu? ❤️
-      </h3>
-
-      <button onclick="answerYes()">
-        YES! 💖
-      </button>
-
-      <button onclick="answerYes()">
-        OF COURSE! 🥹
-      </button>
-
-      <p id="secretResponse">
-        Choose your answer, my favourite person.
-      </p>
-
+  <section class="scene" data-title="WISH JAR">
+    <div class="scene-inner">
+      <h2>A Jar Full of Wishes 🎁</h2>
+      <p class="subtitle">A little happiness, one wish at a time.</p>
+      <div class="wish-jar" onclick="drawWish()" role="button" tabindex="0" aria-label="Pick a wish">🫙</div>
+      <p class="subtitle" style="font-size:14px">Tap the jar, my Ladduu!</p>
+      <p id="wishMessage">Your first little surprise is waiting... 💗</p>
+      <button class="primary" onclick="drawWish()">Give me a wish ✨</button>
     </div>
-
   </section>
 
-  <!-- PROMISE -->
-
-  <section class="section">
-
-    <h2>One Little Promise 🌷</h2>
-
-    <p class="message">
-      I'll keep finding new reasons to make you smile.
-
-      <br>
-
-      I'll keep celebrating the little things.
-
-      <br>
-
-      And I'll keep reminding you how special you are.
-    </p>
-
-    <p class="heart">♡ ♡ ♡</p>
-
+  <section class="scene" data-title="A LITTLE LOVE GAME">
+    <div class="scene-inner">
+      <p class="eyebrow">A TINY CHALLENGE FOR YOU</p>
+      <h2>Collect 5 Little Hearts 💗</h2>
+      <p class="subtitle">I hid five hearts here. Tap the button and collect them all to unlock a secret note.</p>
+      <div class="heart-game">
+        <div class="heart-meter" aria-label="Heart collection progress">
+          <span class="heart-slot" id="heart1">♥</span><span class="heart-slot" id="heart2">♥</span><span class="heart-slot" id="heart3">♥</span><span class="heart-slot" id="heart4">♥</span><span class="heart-slot" id="heart5">♥</span>
+        </div>
+        <p id="heartCount" class="subtitle">0 of 5 hearts collected</p>
+        <button class="primary" id="collectButton" onclick="collectHeart()">Catch a heart! 💘</button>
+        <div id="bonusNote">You found them all! 🥹❤️<br><strong>Here's your secret:</strong><br>If I could wrap one thing around you for 2027, it would be all the happiness you deserve. Love you, my Ladduu! ♾️</div>
+      </div>
+      <p class="sparkle-line">✧ ✧ ✧</p>
+    </div>
   </section>
 
-  <!-- MUSIC -->
-
-  <section class="section">
-
-    <h2>A Little Melody Just for You 🎶</h2>
-
-    <p class="subtitle">
-      A tiny original melody made for our little universe.
-    </p>
-
-    <button id="musicButton" onclick="toggleMusic()">
-      ▶ Play our melody
-    </button>
-
-    <p class="music-note" id="musicStatus">
-      Music is optional. Tap to listen. ❤️
-    </p>
-
+  <section class="scene" data-title="ONE QUESTION">
+    <div class="scene-inner">
+      <h2>One Important Question 💗</h2>
+      <div class="secret-card">
+        <h3>Will you stay in my universe forever, Ladduu? ❤️</h3>
+        <button class="primary" onclick="answerYes()">YES! 💖</button>
+        <button onclick="answerYes()">OF COURSE! 🥹</button>
+        <p id="secretResponse">Choose your answer, my favourite person.</p>
+      </div>
+    </div>
   </section>
 
-  <!-- FIREWORKS -->
-
-  <section class="section">
-
-    <h2>A Celebration Just for You 🎆</h2>
-
-    <p class="subtitle">
-      Every star in the sky celebrates you tonight.
-    </p>
-
-    <button onclick="startFireworks()">
-      Launch our fireworks! 🎇
-    </button>
-
+  <section class="scene" data-title="MY PROMISE">
+    <div class="scene-inner">
+      <h2>One Little Promise 🌷</h2>
+      <p class="message">I'll keep finding new reasons to make you smile.<br><br>I'll keep celebrating the little things.<br><br>And I'll keep reminding you how special you are.</p>
+      <p class="heart">♡ ♡ ♡</p>
+    </div>
   </section>
 
-  <!-- FINAL MESSAGE -->
-
-  <section class="section">
-
-    <h2>My Favourite Part of Every Year ❤️</h2>
-
-    <p class="message">
-      A new year brings new beginnings,
-      new dreams and new adventures.
-
-      <br><br>
-
-      But one thing I hope never changes...
-
-      <br><br>
-
-      The happiness you bring into my life.
-
-      <br><br>
-
-      You are my favourite part of every year, Ladduu.
-    </p>
-
-    <h1 style="font-size:42px;margin-top:30px">
-      I LOVE YOU ❤️
-    </h1>
-
-    <p class="subtitle">
-      Happy New Year 2027 ✨
-    </p>
-
+  <section class="scene" data-title="HAPPY NEW YEAR">
+    <div class="scene-inner">
+      <p class="eyebrow">OUR LITTLE UNIVERSE</p>
+      <h2>A Celebration Just for You 🎆</h2>
+      <p class="subtitle">Every star in the sky celebrates you tonight.</p>
+      <button class="primary" onclick="startFireworks()">Launch our fireworks! 🎇</button>
+      <h2 id="finalTitle">My Favourite Part of Every Year ❤️</h2>
+      <p class="message">A new year brings new beginnings, new dreams and new adventures.<br><br>But one thing I hope never changes...<br><br>The happiness you bring into my life.<br><br>You are my favourite part of every year, Ladduu.</p>
+      <h1 style="font-size:clamp(34px,8vw,52px);margin-top:22px">I LOVE YOU ❤️</h1>
+      <p class="subtitle">Happy New Year 2027 ✨</p>
+      <footer>Made with infinite love ❤️<br><strong>My Ladduu — My favourite universe.</strong><br>08.12.2026 · 1:27 PM</footer>
+    </div>
   </section>
 
-  <footer>
-
-    Made with infinite love ❤️
-
-    <br>
-
-    <strong>My Ladduu — My favourite universe.</strong>
-
-    <br>
-
-    08.12.2026 · 1:27 PM
-
-    <br>
-
-    Happy New Year 2027 ✨
-
-  </footer>
-
-</main>
+  <nav class="nav" aria-label="Story navigation">
+    <button id="backButton" onclick="changeScene(-1)">← Back</button>
+    <span id="stepLabel">1 / 9</span>
+    <button class="primary" id="nextButton" onclick="changeScene(1)">Start journey →</button>
+  </nav>
+</div>
 
 <script>
+const scenes=[...document.querySelectorAll(".scene")];
+let currentScene=0;
 
-/* CREATE STARS */
+function showScene(index){
+  currentScene=Math.max(0,Math.min(index,scenes.length-1));
+  scenes.forEach((scene,i)=>scene.classList.toggle("active",i===currentScene));
+  document.getElementById("backButton").style.visibility=currentScene===0?"hidden":"visible";
+  document.getElementById("stepLabel").textContent=`${currentScene+1} / ${scenes.length}`;
+  document.getElementById("progress").style.width=`${(currentScene+1)/scenes.length*100}%`;
+  document.getElementById("nextButton").textContent=currentScene===0?"Start journey →":currentScene===scenes.length-1?"Replay ❤️":"Next surprise →";
+}
 
+function changeScene(direction){
+  if(currentScene===scenes.length-1 && direction===1){showScene(0);return;}
+  showScene(currentScene+direction);
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight")changeScene(1);
+  if(e.key==="ArrowLeft")changeScene(-1);
+});
+
+showScene(0);
+
+// Starry background
 const starBox=document.getElementById("stars");
-
 for(let i=0;i<150;i++){
-
   const s=document.createElement("div");
-
   s.className="star";
-
   s.style.left=Math.random()*100+"%";
   s.style.top=Math.random()*100+"%";
   s.style.animationDelay=Math.random()*3+"s";
-
   starBox.appendChild(s);
-
 }
 
-
-/* SCROLL */
-
-function scrollToSection(id){
-
-  document.getElementById(id).scrollIntoView({
-    behavior:"smooth"
-  });
-
-}
-
-
-/* LOVE LETTER */
-
+// Love letter
 function openLetter(){
-
-  document.getElementById("envelope")
-    .classList.add("open");
-
-  document.getElementById("letter")
-    .classList.add("show");
-
+  document.getElementById("envelope").classList.add("open");
+  document.getElementById("letter").classList.add("show");
+  document.getElementById("letterHint").textContent="A little piece of my heart, just for you. ❤️";
 }
 
+document.getElementById("envelope").addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){
+    e.preventDefault();
+    openLetter();
+  }
+});
 
-/* JOURNEY COUNTER */
+const jar=document.querySelector(".wish-jar");
+jar.addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){
+    e.preventDefault();
+    drawWish();
+  }
+});
 
-const journeyStart =
-  new Date("2026-12-08T13:27:00+05:30");
+// Journey counter
+const journeyStart=new Date("2026-12-08T13:27:00+05:30");
 
 function updateJourney(){
-
-  let difference=Math.max(
-    0,
-    Date.now()-journeyStart.getTime()
-  );
-
-  const days=Math.floor(difference/86400000);
-
-  const hours=Math.floor(difference/3600000)%24;
-
-  const minutes=Math.floor(difference/60000)%60;
-
-  const seconds=Math.floor(difference/1000)%60;
-
-  document.getElementById("days").textContent=days;
-
-  document.getElementById("hours").textContent=hours;
-
-  document.getElementById("minutes").textContent=minutes;
-
-  document.getElementById("seconds").textContent=seconds;
-
+  const difference=Math.max(0,Date.now()-journeyStart.getTime());
+  document.getElementById("days").textContent=Math.floor(difference/86400000);
+  document.getElementById("hours").textContent=Math.floor(difference/3600000)%24;
+  document.getElementById("minutes").textContent=Math.floor(difference/60000)%60;
+  document.getElementById("seconds").textContent=Math.floor(difference/1000)%60;
 }
 
 updateJourney();
-
 setInterval(updateJourney,1000);
 
-
-/* GALAXY MESSAGES */
-
+// Galaxy messages
 const starMessages=[
-
-  "You are my favourite notification. ❤️",
-
-  "If I could choose again, I'd still choose you. 💗",
-
-  "You make ordinary moments magical. ✨",
-
-  "One universe, billions of stars, and my eyes look for you. 🌌",
-
-  "I hope I make you smile as much as you make me smile. 🥹",
-
-  "This is only the beginning of our story, Ladduu. ♾️"
-
+"You are my favourite notification. ❤️",
+"If I could choose again, I'd still choose you. 💗",
+"You make ordinary moments magical. ✨",
+"One universe, billions of stars, and my eyes look for you. 🌌",
+"I hope I make you smile as much as you make me smile. 🥹",
+"This is only the beginning of our story, Ladduu. ♾️"
 ];
 
 function showStar(index){
-
-  document.getElementById("starMessage")
-    .textContent=starMessages[index];
-
+  document.getElementById("starMessage").textContent=starMessages[index];
 }
 
-
-/* FLOATING PETALS */
-
+// Floating petals
 function petal(){
-
   const p=document.createElement("div");
-
   p.className="petal";
-
-  p.textContent=[
-    "🌸","💗","✨","🌷","❤️"
-  ][Math.floor(Math.random()*5)];
-
+  p.textContent=["🌸","💗","✨","🌷","❤️"][Math.floor(Math.random()*5)];
   p.style.left=Math.random()*100+"vw";
-
-  p.style.animationDuration=
-    (4+Math.random()*5)+"s";
-
-  p.style.fontSize=
-    (12+Math.random()*18)+"px";
-
+  p.style.animationDuration=(4+Math.random()*5)+"s";
+  p.style.fontSize=(12+Math.random()*18)+"px";
   document.body.appendChild(p);
-
   setTimeout(()=>p.remove(),9000);
-
 }
 
-setInterval(petal,800);
+setInterval(petal,1100);
 
-
-/* WISH JAR */
-
+// Wish jar
 const wishes=[
-
-  "May every dream in your heart find its way to you. ❤️",
-
-  "I hope you smile a little more every single day. 🌸",
-
-  "May 2027 bring you endless happiness, Ladduu. ✨",
-
-  "Whenever life gets difficult, remember how special you are. 🥹",
-
-  "I wish for a thousand beautiful memories with you. 💗",
-
-  "May your heart always feel loved and appreciated. 🌷",
-
-  "You deserve all the magic this universe can offer. 🌌",
-
-  "My favourite wish is seeing you happy. ❤️"
-
+"May every dream in your heart find its way to you. ❤️",
+"I hope you smile a little more every single day. 🌸",
+"May 2027 bring you endless happiness, Ladduu. ✨",
+"Whenever life gets difficult, remember how special you are. 🥹",
+"I wish for a thousand beautiful memories with you. 💗",
+"May your heart always feel loved and appreciated. 🌷",
+"You deserve all the magic this universe can offer. 🌌",
+"My favourite wish is seeing you happy. ❤️"
 ];
 
 let lastWish=-1;
 
 function drawWish(){
-
   let index;
-
   do{
-
     index=Math.floor(Math.random()*wishes.length);
-
-  }while(index===lastWish && wishes.length>1);
+  }while(index===lastWish&&wishes.length>1);
 
   lastWish=index;
-
-  document.getElementById("wishMessage")
-    .textContent=wishes[index];
-
+  document.getElementById("wishMessage").textContent=wishes[index];
 }
 
+// Little heart-collecting game
+let collectedHearts=0;
 
-/* SECRET QUESTION */
+function collectHeart(){
+  if(collectedHearts>=5)return;
 
+  collectedHearts++;
+  document.getElementById(`heart${collectedHearts}`).classList.add("filled");
+  document.getElementById("heartCount").textContent=`${collectedHearts} of 5 hearts collected`;
+
+  const button=document.getElementById("collectButton");
+
+  if(collectedHearts===5){
+    button.textContent="You found every heart! ❤️";
+    button.disabled=true;
+    document.getElementById("bonusNote").classList.add("show");
+
+    for(let i=0;i<12;i++){
+      setTimeout(petal,i*90);
+    }
+  }else{
+    button.textContent=[
+      "One more little heart! 💗",
+      "Keep going, Ladduu! ✨",
+      "You're almost there! 🌷",
+      "Just one more! 🥹"
+    ][collectedHearts-1];
+  }
+}
+
+// Secret question
 function answerYes(){
-
-  document.getElementById("secretResponse")
-    .innerHTML=
-    "YAYYYYY! 🥹❤️ You just made my universe complete. Here's to our beautiful journey, my Ladduu! ♾️";
+  document.getElementById("secretResponse").textContent=
+  "YAYYYYY! 🥹❤️ You just made my universe complete. Here's to our beautiful journey, my Ladduu! ♾️";
 
   for(let i=0;i<20;i++){
-
     setTimeout(petal,i*100);
-
   }
-
 }
 
-
-/* FIREWORKS */
-
+// Fireworks
 let fireworkAnimation=null;
 
 function startFireworks(){
-
   const canvas=document.getElementById("fireworks");
-
   const ctx=canvas.getContext("2d");
 
   canvas.width=window.innerWidth;
   canvas.height=window.innerHeight;
 
   if(fireworkAnimation){
-
     cancelAnimationFrame(fireworkAnimation);
-
   }
 
   let particles=[];
-
   let frames=0;
 
-  const colors=[
-    "#ff9ecf",
-    "#ffd166",
-    "#cba6ff",
-    "#ffffff",
-    "#ff6b9d"
-  ];
+  const colors=["#ff9ecf","#ffd166","#cba6ff","#ffffff","#ff6b9d"];
 
   function burst(){
-
     const x=Math.random()*canvas.width;
-
     const y=Math.random()*canvas.height*.65;
 
     for(let i=0;i<75;i++){
-
       const angle=Math.PI*2*i/75;
-
       const speed=1+Math.random()*4;
 
       particles.push({
-
         x,y,
-
         vx:Math.cos(angle)*speed,
-
         vy:Math.sin(angle)*speed,
-
         life:75,
-
-        color:colors[
-          Math.floor(Math.random()*colors.length)
-        ]
-
+        color:colors[Math.floor(Math.random()*colors.length)]
       });
-
     }
-
   }
 
   function animate(){
-
-    ctx.clearRect(
-      0,0,canvas.width,canvas.height
-    );
-
+    ctx.clearRect(0,0,canvas.width,canvas.height);
     frames++;
 
-    if(frames%22===0){
-
-      burst();
-
-    }
+    if(frames%22===0)burst();
 
     particles=particles.filter(p=>p.life>0);
 
     particles.forEach(p=>{
-
       p.x+=p.vx;
-
       p.y+=p.vy;
-
       p.vy+=.025;
-
       p.life--;
 
       ctx.globalAlpha=Math.max(0,p.life/75);
-
       ctx.fillStyle=p.color;
-
       ctx.beginPath();
-
       ctx.arc(p.x,p.y,2.5,0,Math.PI*2);
-
       ctx.fill();
-
     });
 
     ctx.globalAlpha=1;
 
-    if(frames<300 || particles.length>0){
-
-      fireworkAnimation=
-        requestAnimationFrame(animate);
-
+    if(frames<300||particles.length>0){
+      fireworkAnimation=requestAnimationFrame(animate);
     }else{
-
-      ctx.clearRect(
-        0,0,canvas.width,canvas.height
-      );
-
+      ctx.clearRect(0,0,canvas.width,canvas.height);
       fireworkAnimation=null;
-
     }
-
   }
 
   burst();
-
   animate();
-
 }
 
-
-/* ORIGINAL BACKGROUND MELODY */
-
-let audioContext=null;
-
-let melodyTimer=null;
-
-let musicPlaying=false;
-
-let melodyIndex=0;
-
-const melody=[
-
-  [261.63,0.35],
-  [329.63,0.35],
-  [392.00,0.50],
-  [329.63,0.35],
-
-  [293.66,0.35],
-  [349.23,0.35],
-  [440.00,0.50],
-  [392.00,0.50],
-
-  [261.63,0.35],
-  [329.63,0.35],
-  [392.00,0.50],
-  [523.25,0.70]
-
-];
-
-function playNote(){
-
-  if(!musicPlaying)return;
-
-  const [frequency,duration]=
-    melody[melodyIndex%melody.length];
-
-  const oscillator=
-    audioContext.createOscillator();
-
-  const gain=
-    audioContext.createGain();
-
-  oscillator.type="sine";
-
-  oscillator.frequency.value=frequency;
-
-  gain.gain.setValueAtTime(
-    0.0001,audioContext.currentTime
-  );
-
-  gain.gain.exponentialRampToValueAtTime(
-    0.08,audioContext.currentTime+0.05
-  );
-
-  gain.gain.exponentialRampToValueAtTime(
-    0.0001,
-    audioContext.currentTime+duration
-  );
-
-  oscillator.connect(gain);
-
-  gain.connect(audioContext.destination);
-
-  oscillator.start();
-
-  oscillator.stop(
-    audioContext.currentTime+duration
-  );
-
-  melodyIndex++;
-
-  melodyTimer=setTimeout(
-    playNote,
-    duration*1000+100
-  );
-
-}
-
-async function toggleMusic(){
-
-  const button=document.getElementById("musicButton");
-
-  const status=document.getElementById("musicStatus");
-
-  if(!audioContext){
-
-    const AudioContextClass=
-      window.AudioContext||window.webkitAudioContext;
-
-    if(!AudioContextClass){
-
-      status.textContent=
-        "Your browser does not support this melody.";
-
-      return;
-
-    }
-
-    audioContext=new AudioContextClass();
-
-  }
-
-  if(audioContext.state==="suspended"){
-
-    await audioContext.resume();
-
-  }
-
-  if(!musicPlaying){
-
-    musicPlaying=true;
-
-    button.textContent="❚❚ Pause our melody";
-
-    status.textContent=
-      "A little melody for my Ladduu. ❤️";
-
-    playNote();
-
-  }else{
-
-    musicPlaying=false;
-
-    clearTimeout(melodyTimer);
-
-    button.textContent="▶ Play our melody";
-
-    status.textContent=
-      "Our melody is taking a little break. 💗";
-
-  }
-
-}
-
+window.addEventListener("resize",()=>{
+  const canvas=document.getElementById("fireworks");
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+});
 </script>
-
 </body>
 </html>
